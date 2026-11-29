@@ -3,7 +3,7 @@
  'use strict';
  const catalog=[
   ['pt-basis','Personal training Basis',20000,4],['pt-progressie','Personal training Progressie',38000,8],['pt-transformatie','Personal training Transformatie',48000,12],
-  ['online-coaching','Online coaching',20000,0],['duo-basis','Duo Basis',26000,4],['duo-progressie','Duo Progressie',52000,8],['duo-transformatie','Duo Transformatie',78000,12],
+  ['online-coaching','Online coaching',20000,0],['duo-basis','Duo Basis',26000,4],['duo-progressie','Duo Progressie',50000,8],['duo-transformatie','Duo Transformatie',66000,12],
   ['single-session','Losse training',5500,1,'none'],['ten-sessions','Strippenkaart 10 trainingen',52000,10,'none']
  ].map(([id,label,cents,sessions,cycle])=>({id,label,cents,sessions,recurring:cycle!=='none'}));
  function date(s){if(!/^\d{4}-\d\d-\d\d$/.test(s||''))throw Error('Kies een geldige datum.');const d=new Date(s+'T12:00:00Z');if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)throw Error('Kies een geldige datum.');return d;}

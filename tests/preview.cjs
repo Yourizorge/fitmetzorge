@@ -4,7 +4,7 @@ async function start(port=8876){
  await database.db.exec("alter table auth.users add column encrypted_password text default 'synthetic-existing-password', add column invited_at timestamptz;");
  await database.db.exec(fs.readFileSync(path.join(__dirname,'../supabase/migrations/20261117161135_appfmz_invitation_password_gate.sql'),'utf8'));
  await database.db.exec(fs.readFileSync(path.join(__dirname,'../supabase/migrations/20261117162324_appfmz_invitation_password_proof.sql'),'utf8'));
- for(const file of ['20261026154916_appfmz_members.sql','20261104163836_appfmz_central_billing_opt_in.sql','20261104164206_appfmz_member_release_gate.sql'])await database.db.exec(fs.readFileSync(path.join(__dirname,'../supabase/migrations',file),'utf8'));
+ for(const file of ['20261026154916_appfmz_members.sql','20261104163836_appfmz_central_billing_opt_in.sql','20261104164206_appfmz_member_release_gate.sql','20261129090624_appfmz_profile_package_change.sql'])await database.db.exec(fs.readFileSync(path.join(__dirname,'../supabase/migrations',file),'utf8'));
  const blobs=new Map();let queue=Promise.resolve();const calls=[];
  const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
@@ -16,8 +16,9 @@ async function start(port=8876){
     if(!['trainer','a','b'].includes(account))return send(401,{data:null,error:{message:'No test session',code:'42501'}});
     if(name==='fmz_password_status')return send(200,{data:(await database.as(account,'select public.fmz_password_status() r')).rows[0].r,error:null});
     if(['fmz_members_read'].includes(name))return send(200,{data:(await database.as(account,'select public.fmz_members_read($1,$2) r',[params.action,JSON.stringify(params.payload||{})])).rows[0].r,error:null});
-    if(['fmz_members_command','fmz_central_billing_command'].includes(name))return send(200,{data:(await database.as(account,'select public.'+name+'($1,$2,$3) r',[params.action,JSON.stringify(params.payload||{}),params.request_id])).rows[0].r,error:null});
+    if(['fmz_members_command','fmz_central_billing_command','fmz_member_package_command'].includes(name))return send(200,{data:(await database.as(account,'select public.'+name+'($1,$2,$3) r',[params.action,JSON.stringify(params.payload||{}),params.request_id])).rows[0].r,error:null});
     if(name==='fmz_central_billing_read')return send(200,{data:(await database.as(account,'select public.fmz_central_billing_read($1,$2) r',[params.from_date,params.to_date])).rows[0].r,error:null});
+    if(name==='fmz_member_package_catalog')return send(200,{data:(await database.as(account,'select public.fmz_member_package_catalog() r')).rows[0].r,error:null});
     if(name==='fmz_billing_proposal')return send(200,{data:(await database.as(account,'select public.fmz_billing_proposal($1,$2) r',[params.client_id,params.at_date||null])).rows[0].r,error:null});
     if(name==='fmz_accounting_read')return send(200,{data:(await database.as(account,'select public.fmz_accounting_read() result')).rows[0].result,error:null});
     if(name==='fmz_billing_command')return send(200,{data:(await database.as(account,'select public.fmz_billing_command($1,$2,$3) result',[params.action,JSON.stringify(params.payload),params.request_id])).rows[0].result,error:null});

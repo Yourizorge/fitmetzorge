@@ -4,7 +4,8 @@ const REMEMBER_DETAILS_KEY = "fmz-remembered-account";
 const APP_AUTH_REDIRECT_URL = "https://appfmz.nl";
 const PASSWORD_RESET_REDIRECT_URL = APP_AUTH_REDIRECT_URL;
 const FMZ_LOGO_FILE = "fit-met-zorge-logo.png";
-const FMZ_INVOICE_LOGO_URL = `${APP_AUTH_REDIRECT_URL}/${FMZ_LOGO_FILE}`;
+const FMZ_INVOICE_LOGO_FILE = "assets/brand/invoice-official-20261102.png";
+const FMZ_INVOICE_LOGO_URL = `${APP_AUTH_REDIRECT_URL}/${FMZ_INVOICE_LOGO_FILE}`;
 const INITIAL_AUTH_LINK_TYPE = (() => {
   const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   const search = new URLSearchParams(window.location.search);
