@@ -26,7 +26,7 @@ Frontendrollback: publiceer een gecontroleerde revert van uitsluitend deze runti
 
 ## Geteste ketens
 
-14 unieke geslaagde regressietests in 11 bestanden:
+15 unieke geslaagde regressietests in 12 bestanden:
 
 - `profile-package.test.cjs`: gerenderd profiel in Edge en portable Google Chrome for Testing; licht/donker; selectie, annuleren, ontbrekende/ongeldige datum, bevestiging, verloren antwoord met gelijk request-ID, herladen, opnieuw aanmelden, historie, catalogusconflict, versieconflict, andere klant, lid geweigerd; boekingen/documenten onveranderd. Migration tweemaal toegepast in geïsoleerde database.
 - `approved-period-correction.test.cjs`: daadwerkelijke SQL-correctie op fictieve facturen, herhaling zonder duplicaat, geen automatische factuur, dezelfde oorspronkelijke documenten/ledger, maandvoorstel €380 en idempotente expliciete conceptvoorbereiding.
@@ -35,6 +35,7 @@ Frontendrollback: publiceer een gecontroleerde revert van uitsluitend deze runti
 - `billing-ui.test.cjs`, `billing-periods.test.cjs` (2), `central-billing-database.test.cjs`: maand/28 dagen, centen, periodeduplicaten, verloren antwoorden en rechten.
 - `invoices.test.cjs`: beide factuurschermen, trage bevestigingen, conflict, behoud invoer, PDF-retry en sessieverlies.
 - `accounting-model.test.cjs` (3): btw/boekingen, import en centen.
+- `member-package-display.test.cjs`: eigen dashboard en volledig profiel gebruiken de ingegane serverafspraak; toekomstige wijziging niet te vroeg, herladen/accountwissel privé, laadfout zonder herhaallus of misleidende oude prijs.
 - `member-notes.test.cjs`, `members-production-gate.test.cjs`: bestaande notities, privacy/rechten en inschrijfgate behouden.
 
 Poppler-render visueel bekeken; pypdf bevestigt één A4 en €380 − €30 = €350. Dit zijn browser-/technische controles, geen fysieke telefoontest.
@@ -43,7 +44,14 @@ Voorbeelden: [A4](images/logo-package-20261129/invoice-a4.png), [licht profiel](
 
 ## Publicatie
 
-Releasecontrole en livebewijs worden na uitrol hieronder aangevuld. Vooraf toonde de dry-run uitsluitend bovenstaande migration; actuele remote main stond op het herstelpunt.
+Migration toegepast: 20261129090624; alle 18 lokale/remote versies gelijk; dry-run daarna “Remote database is up to date.” De migration alleen wijzigde geen enkele rij in de 23 oorspronkelijke controletabellen. Daarna is uitsluitend de expliciet bevestigde individuele correctie uitgevoerd.
+
+Bewijs na correctie: alle 42 accountingrecords behouden; bij één record alleen administratieve periode, reden en versie aangepast. Alle definitieve document-snapshots en overige records exact gelijk. Bestaande afspraakversies/audit/receipts identiek; elk daarvan precies één toegestane nieuwe rij. Alle overige 19 tabellen en 14 aanvullende leden-/centrale tabellen exact gelijk, inclusief Auth, Storage, betalingen en gekoppelde documenten. De volgende maandberekening is €380 vanaf 1 december; er is geen nieuwe factuur gemaakt. [Gesaneerd behoudsbewijs](examples/logo-package-20261129/preservation.json).
+
+Live toegang zonder sessie is daadwerkelijk geweigerd (28000). De ingelogde schrijfketen is met fictieve accounts in de geïsoleerde SQL/browseromgeving bewezen; er zijn bewust geen productie-testaccounts gemaakt. Productieperiode/prijs zijn daarnaast read-only via de serverberekening gecontroleerd.
+
+Security-advisors zijn ongewijzigd: bestaande pg_net/public-, password-status-SECURITY-DEFINER- en gelekte-wachtwoordenwaarschuwingen; geen nieuwe waarschuwingen. De private tabellen blijven standaard dicht zonder directe table-policies; owner-RPC bepaalt toegang. De twee nieuwe publieke wrappers zijn SECURITY INVOKER, anon heeft geen EXECUTE. Achtergrond: https://supabase.com/docs/guides/database/functions en https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable.
+
+De eerste runtimepublicatie b22d50fd93ded8b9afe87d10d20959f3f4d37564 is op 56 bestanden byte-gecontroleerd. De aansluitende gerichte leden-dashboardcorrectie wordt met hetzelfde livebewijs hieronder vastgelegd.
 
 Ownercontrole: open een lid → Profiel bewerken → Pakket; controleer gepland bedrag en datum. Open een factuur/PDF en controleer het nieuwe logo. Controleer de specifiek afgesproken november-toewijzing en maandafspraak vanaf december.
-

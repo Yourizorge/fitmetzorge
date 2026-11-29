@@ -1,0 +1,14 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+test('member dashboard and profile use effective own agreement; future changes and account switching stay private',{timeout:90000},async()=>{
+ const s=await require('./preview.cjs').start(0),d=s.database,b=await chromium.launch({channel:'msedge',headless:true}),p=await b.newPage();
+ try{
+  const org=(await d.db.query('select id from fmz_accounting.organizations')).rows[0].id;
+  await d.db.query("insert into fmz_accounting.agreement_versions(org_id,client_id,version,effective_from,cycle,package_id,package_label,amount_cents,sessions,enabled,origin,reason,created_by) values($1,'a',1,date_trunc('month',current_date),'calendar_month','pt-progressie','Personal training Progressie',38000,8,true,'owner_confirmation','Synthetic active',$2),($1,'a',2,(date_trunc('month',current_date)+interval '1 month')::date,'calendar_month','pt-transformatie','Personal training Transformatie',48000,12,true,'owner_confirmation','Synthetic future',$2)",[org,d.ids.trainer]);
+  await p.route('**/*',r=>r.request().url().startsWith(s.url+'/')?r.continue():r.abort());await p.goto(s.url);
+  async function login(who){await p.locator('#loginForm [name=role]').selectOption('client');await p.locator('#loginForm [name=email]').fill(who+'@example.test');await p.locator('#loginForm [name=password]').fill('test');await p.locator('#loginForm button[type=submit]').click();await p.waitForFunction(()=>onlineReady);}
+  await login('a');await p.waitForFunction(()=>FMZMembers.agreementFor('a')?.amount_cents===38000);assert.match(await p.locator('[data-own-package-label]').textContent(),/Progressie.*380,00.*kalendermaand/);assert.doesNotMatch(await p.locator('[data-own-package-label]').textContent(),/Transformatie/);
+  await p.evaluate(()=>FMZMembers.openProfile('a'));await p.locator('.members-profile-head').waitFor();assert.match(await p.locator('.members-profile-head').innerText(),/Progressie/);assert.equal(await p.locator('[data-profile-package-edit]').count(),0);
+  await p.reload();await p.waitForFunction(()=>FMZMembers.agreementFor('a')?.amount_cents===38000);await p.locator('#logoutButton').click();await login('b');await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>FMZMembers.agreementFor('a')),null);assert.doesNotMatch(await p.locator('[data-own-package-label]').textContent(),/380,00/);
+  await p.locator('#logoutButton').click();let failures=0;await p.route('**/__test__/rpc',r=>{if(r.request().postDataJSON().name==='fmz_members_read'){failures++;return r.abort();}return r.continue();});await login('a');await p.waitForFunction(()=>FMZMembers.packageErrorFor('a'));await p.evaluate(()=>{renderAll();renderAll();});await p.waitForTimeout(100);assert.equal(failures,1,'No automatic retry loop');assert.match(await p.locator('[data-own-package-label]').textContent(),/Pakket niet geladen/);
+ }finally{await b.close();await s.close();}
+});

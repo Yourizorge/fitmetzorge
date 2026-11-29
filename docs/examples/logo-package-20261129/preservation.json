@@ -1,0 +1,124 @@
+{
+  "tables": [
+    {
+      "table": "auth.identities",
+      "count": 11,
+      "unchanged": true
+    },
+    {
+      "table": "auth.users",
+      "count": 11,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_accounting.accounts",
+      "count": 23,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_accounting.files",
+      "count": 9,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_accounting.journals",
+      "count": 35,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_accounting.lines",
+      "count": 81,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_accounting.organizations",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_agenda.config",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_agenda.deliveries",
+      "count": 7,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_agenda.events",
+      "count": 38,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_agenda.preferences",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_agenda.requests",
+      "count": 49,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_agenda.subscriptions",
+      "count": 3,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_private.photo_annotations",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_private.write_receipts",
+      "count": 1987,
+      "unchanged": true
+    },
+    {
+      "table": "public.client_invites",
+      "count": 13,
+      "unchanged": true
+    },
+    {
+      "table": "public.coach_workspaces",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "table": "public.profiles",
+      "count": 7,
+      "unchanged": true
+    },
+    {
+      "table": "storage.objects",
+      "count": 9,
+      "unchanged": true
+    },
+    {
+      "table": "fmz_accounting.agreement_versions",
+      "existingRowsUnchanged": true,
+      "approvedNewRows": 1
+    },
+    {
+      "table": "fmz_accounting.audit",
+      "existingRowsUnchanged": true,
+      "approvedNewRows": 1
+    },
+    {
+      "table": "fmz_accounting.receipts",
+      "existingRowsUnchanged": true,
+      "approvedNewRows": 1
+    }
+  ],
+  "metadataCorrection": true,
+  "existingInvoicesPreserved": true,
+  "privateDocumentsUntouched": true,
+  "extraTables": 14,
+  "nextProposal": {
+    "cycle": "calendar_month",
+    "from": "2026-12-01",
+    "amountCents": 38000,
+    "created": false
+  }
+}

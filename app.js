@@ -1336,13 +1336,14 @@ function packageAmount(value) {
 }
 
 function clientPackageLabel(selected) {
-  const agreement=window.FMZBilling?.get(selected?.id);
+  if(window.FMZMembers?.packageErrorFor(selected?.id))return 'Pakket niet geladen — ververs om opnieuw te proberen.';
+  const agreement=window.FMZBilling?.get(selected?.id)||window.FMZMembers?.agreementFor(selected?.id);
   if(agreement)return `${agreement.package_label} - ${currency(agreement.amount_cents/100)} ${FMZBillingPeriods.label(agreement.cycle)}${agreement.enabled?'':' - geen pakketfacturen'}`;
   return packageLabel(selected?.profile?.package || selected?.package || "");
 }
 
 function clientPackageAmount(selected) {
-  const agreement=window.FMZBilling?.get(selected?.id);
+  const agreement=window.FMZBilling?.get(selected?.id)||window.FMZMembers?.agreementFor(selected?.id);
   if(agreement)return agreement.amount_cents/100;
   return packageAmount(selected?.profile?.package || selected?.package || "");
 }
@@ -2230,7 +2231,7 @@ function renderClientHome() {
       <div><h2>Voortgang & check-in</h2><p>Stappen, water, gewicht, slaap en hoe je je voelt.</p>${route('Voortgang bekijken','trackers')}</div>
       <div><h2>Afspraken</h2><p>${appt?`${escapeHTML(formatShortDate(appt.date))} · ${escapeHTML(appt.time||'Tijd volgt')} · ${escapeHTML(appt.type||'Afspraak')}`:'Er is nog geen volgende afspraak ingepland.'}</p>${route('Mijn agenda','agenda')}</div>
     </section>
-    <details class="member-home-plan"><summary>Mijn doelen en pakket</summary><p>${escapeHTML(selected.planSummary||'Je trainer vult je plan nog aan.')}</p><p>${escapeHTML(clientPackageLabel(selected))}</p></details>
+    <details class="member-home-plan"><summary>Mijn doelen en pakket</summary><p>${escapeHTML(selected.planSummary||'Je trainer vult je plan nog aan.')}</p><p data-own-package-label="${escapeHTML(selected.id)}">${escapeHTML(clientPackageLabel(selected))}</p></details>
   </div>`;
 }
 
