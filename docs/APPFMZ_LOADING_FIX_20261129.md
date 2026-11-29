@@ -26,4 +26,16 @@ De equivalente compacte productiequery is read-only gemeten: 6.316.382 bytes en 
 Herstelpunt frontend: `88426edbbb3034c56b74245dbb08a3c09154c84c`.
 Privé herstelbewijs: `C:\Users\Fitme\.codex\backups\appfmz-loading-fix-20261129`, inclusief nulmeting en oorspronkelijke read-functiedefinitie. Geen klantinhoud of geheimen in Git. Terugval mag geen gegevens terugzetten over nieuwe invoer; behoud bij frontendterugval de snellere beveiligde leesroute en kies een gerichte voorwaartse correctie.
 
-Productiecontrole en definitieve commit volgen na daadwerkelijke uitrol. Geen staging, JARVIS of bedrijfswebsite aangeraakt.
+## Uitrolbewijs
+
+Runtimecommit: 2da9dacd3e8880bfedb51add37bfb09f15050119. GitHub Pages heeft deze commit gebouwd; alle 56 gecontroleerde live runtimebestanden zijn byte-identiek. De openbare Edge-smoketest slaagt, zonder aanmelden of schrijven. Zie [live bestanden](examples/loading-fix-20261129/live-files.json) en [smoketest](examples/loading-fix-20261129/live-smoke.json).
+
+Migration 20261129095039 is transactioneel toegepast. Local/remote migrationlijst gelijk; dry-run: Remote database is up to date. Anon heeft geen uitvoerrechten op de nieuwe functies; interne functies blijven owner-gated en de publieke wrappers SECURITY INVOKER. Security advisor meldt geen probleem met deze nieuwe wrappers; bestaande meldingen betreffen pg_net, password-status en gelekte-wachtwoordcontrole en zijn niet gewijzigd.
+
+Negen gerichte regressietests geslaagd (vier profiel/audit/factuur/pakkettests plus vijf bestaande boekhoudtests). De eerste nieuwe audit-UI-test zocht in Overzichten in plaats van de bestaande Instellingen; dat testpad is gecorrigeerd en de hele test slaagt. Geen applicatiefout verborgen.
+
+De 23 gecontroleerde tabellen hebben na de migration exact dezelfde aantallen en inhoudshashes als vóór de wijziging. Storage-objectmetadata en Auth zijn meegenomen; bestandsinhoud is tijdens deze reparatie niet geschreven of vervangen. De schemawijziging bestaat uitsluitend uit functies en hun uitvoerrechten.
+
+Na uitrol was nog geen nieuwe ingelogde owner-aanvraag voor de administratie in de onderzochte logs zichtbaar. De werkelijke snelheid in de bestaande ownersessie is daarom nog niet bevestigd. Open de app opnieuw / ververs en controleer Ledenprofiel en Administratie. Wis geen browsergegevens. Een fysieke telefoontest is niet geclaimd.
+
+Herstelbranch op GitHub: codex/restore-before-loading-fix-20261129. Geen staging, JARVIS of bedrijfswebsite aangeraakt.
