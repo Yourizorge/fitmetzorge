@@ -10,7 +10,9 @@ window.FMZBilling=(()=>{
   if(!v)return '<p>Er is op deze datum nog geen ingegane klantafspraak. Controleer hieronder ook de geplande versies. Nieuwe overeenkomsten staan standaard op vier weken.</p>';
   let p;try{p=B.period(v,at);}catch{p=B.period(v,v.effective_from);}
   const displayAmount=v.central_snapshot&&p.start===v.effective_from?v.central_snapshot.firstAmountCents:v.amount_cents;
-  const r=FMZAccounting.snapshot.records.find(r=>r.data.billing?.agreementVersionId===v.id&&r.data.billing?.start===p.start&&!r.parent_id&&!r.data.credit_of),projection=M.project(FMZAccounting.snapshot),status=r?.status==='posted'?projection.invoices.find(x=>x.id===r.id)?.statusLabel:r?'Concept':'Nog geen factuur';
+  const snapshot=FMZAccounting.snapshot;
+  if(!FMZAccounting.ready||!snapshot)return `<p><strong>${esc(v.package_label)} · ${M.money(displayAmount)} ${B.label(v.cycle)}</strong></p><p>${v.sessions} trainingen per betaalperiode · Ingangsdatum: ${B.display(v.effective_from)}</p><p>Factuurgegevens zijn momenteel niet beschikbaar. Je kunt het ledenprofiel wel gebruiken.</p>`;
+  const r=snapshot.records.find(r=>r.data.billing?.agreementVersionId===v.id&&r.data.billing?.start===p.start&&!r.parent_id&&!r.data.credit_of),projection=M.project(snapshot),status=r?.status==='posted'?projection.invoices.find(x=>x.id===r.id)?.statusLabel:r?'Concept':'Nog geen factuur';
   let next=p,nextVersion=v;
   if(v.enabled&&r?.status==='posted'){
    next=null;
