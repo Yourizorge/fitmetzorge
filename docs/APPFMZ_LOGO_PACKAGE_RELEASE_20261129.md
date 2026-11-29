@@ -55,3 +55,11 @@ Security-advisors zijn ongewijzigd: bestaande pg_net/public-, password-status-SE
 De eerste runtimepublicatie b22d50fd93ded8b9afe87d10d20959f3f4d37564 is op 56 bestanden byte-gecontroleerd. De aansluitende gerichte leden-dashboardcorrectie wordt met hetzelfde livebewijs hieronder vastgelegd.
 
 Ownercontrole: open een lid → Profiel bewerken → Pakket; controleer gepland bedrag en datum. Open een factuur/PDF en controleer het nieuwe logo. Controleer de specifiek afgesproken november-toewijzing en maandafspraak vanaf december.
+
+## Definitief livebewijs
+
+Runtimecommit: `f46b1f551cca38a71b47b91e13f9685e844365b6`. GitHub Pages-build geslaagd; 56 live runtime-/manifest-/icoonbestanden inclusief het nieuwe logo byte-identiek aan Git. Testadapters, preview en serverbron zijn publiek 404. Publieke Edge-smoketest geslaagd zonder login of datawrites; fysieke ownercontrole blijft apart. [Bestandshashes](examples/logo-package-20261129/live-files.json), [smoketest](examples/logo-package-20261129/live-smoke.json).
+
+Alle 15 genoemde regressietests zijn geslaagd. Er is geen resterende technische releaseblocker. Voor bestaande ondertekende contracten blijft een aparte contractbeoordeling verplicht; er worden geen contracten automatisch vervangen. De administratieve novembercorrectie verandert nadrukkelijk niet de originele PDF-tekst of de fiscale boekdatum.
+
+De afsluitende documentatiecommit verandert geen runtimebestand; de definitieve remote HEAD is via de Git-history van deze release te herleiden. Herstelpunt blijft f7c5093d45d45cb551220159c4c2ed142e8a9fde.

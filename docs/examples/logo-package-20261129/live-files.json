@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-29T09:30:22.810Z",
-  "commit": "b22d50fd93ded8b9afe87d10d20959f3f4d37564",
+  "at": "2026-11-29T09:36:42.448Z",
+  "commit": "f46b1f551cca38a71b47b91e13f9685e844365b6",
   "host": "https://appfmz.nl",
   "dataWrites": false,
   "files": [
@@ -48,8 +48,8 @@
     },
     {
       "file": "app.js",
-      "bytes": 262796,
-      "sha256": "37347f5267a5e4ce255016e468bd2479f0a389ffbe832dc4e9e6431c5dadbd07",
+      "bytes": 263062,
+      "sha256": "f3057bed92839dfe6292c5674ab8ef5ea5fa1d9ac986827452f6c707bc29eea7",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -150,8 +150,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 50858,
-      "sha256": "4f9e57ef96402ad8c5b9a9f7c87e86d0c51d238989b534e318b7d789c629b80b",
+      "bytes": 50868,
+      "sha256": "2919a755588b70f2aba592d5b4dbe481b2b082fc2d2a1fd2bdf81341b5c53721",
       "mime": "text/html; charset=utf-8"
     },
     {
@@ -198,8 +198,8 @@
     },
     {
       "file": "members-ui.js",
-      "bytes": 75046,
-      "sha256": "e7b5b432b2ee935d36c3041928e417904884aa802a736fcb53a92dd0d39da45d",
+      "bytes": 76370,
+      "sha256": "aef617017e0d7a89d8c0bce84982067f041fd3e0f9b081fd629b29451e8c044c",
       "mime": "application/javascript; charset=utf-8"
     },
     {
