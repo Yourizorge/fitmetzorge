@@ -4,7 +4,8 @@ window.FMZDocuments=(()=>{
  async function base(title,settings={}){
   const {PDFDocument,StandardFonts,rgb}=PDFLib,out=await PDFDocument.create();out.setTitle(title);out.setAuthor(settings.businessName||'FitMetZorge');
   const regular=await out.embedFont(StandardFonts.Helvetica),bold=await out.embedFont(StandardFonts.HelveticaBold);
-  const ink=rgb(.075,.12,.19),gold=rgb(.67,.49,.16),muted=rgb(.35,.39,.44),line=rgb(.82,.84,.86);let page;
+  // Fjord house style (17-12-2026): white paper, fjord accents. Name "gold" kept for the accent colour.
+  const ink=rgb(.11,.18,.216),gold=rgb(.188,.337,.416),muted=rgb(.306,.384,.424),line=rgb(.839,.878,.894);let page;
   function fresh(){page=out.addPage([W,H]);return page;}
   function write(value,x,y,size=10,font=regular,color=ink){page.drawText(String(value??''),{x,y:H-y-size,size,font,color});}
   function right(value,x,y,size=10,font=regular,color=ink){write(value,x-font.widthOfTextAtSize(String(value),size),y,size,font,color);}
@@ -38,10 +39,10 @@ window.FMZDocuments=(()=>{
   const s=doc.settings||{},d=await base((doc.creditOf?'Creditfactuur ':'Factuur ')+doc.invoiceNo,s),{write,right,block,rule,rect,bold,regular,ink,gold,muted}=d;
   const left=56,rightEdge=539,width=rightEdge-left,limit=724,customer=doc.customer||{};
   const clean=v=>String(v??'').trim(),present=values=>values.map(clean).filter(Boolean),euros=n=>money(n).replace(/\u00a0/g,' ');
-  function fittedRight(value,x,y,width,size=9,font=regular){right(value,x,y,Math.min(size,width/font.widthOfTextAtSize(String(value),1)),font);}
+  function fittedRight(value,x,y,width,size=9,font=regular,color=ink){right(value,x,y,Math.min(size,width/font.widthOfTextAtSize(String(value),1)),font,color);}
   const date=value=>/^\d{4}-\d\d-\d\d$/.test(value||'')?value.split('-').reverse().join('-'):clean(value);
   const heading=doc.creditOf?'CREDITFACTUUR':'FACTUUR',exempt=['kor','exempt'].includes(doc.vatStatus),exclusive=doc.priceMode==='exclusive';
-  d.out.setCreator('FitMetZorge factuurtemplate 2026-09-13');
+  d.out.setCreator('FitMetZorge factuurtemplate 2026-12-17 fjord');
   d.fresh();
   if(doc.logo){
    const image=String(doc.logo).startsWith('data:image/jpeg')?await d.out.embedJpg(doc.logo):await d.out.embedPng(doc.logo);
@@ -55,7 +56,7 @@ window.FMZDocuments=(()=>{
   if(clean(s.businessName))companyY=block(s.businessName,405,companyY,134,10,bold)+2;
   for(const value of present([s.address,s.postalCity,s.country,s.chamberNumber&&'KVK '+s.chamberNumber,s.vatNumber&&'Btw-id '+s.vatNumber,s.email,s.phone,s.website]))companyY=block(value,405,companyY,134,8.5,regular);
   if(companyY>56)d.out.getPages()[0].drawLine({start:{x:393,y:H-56},end:{x:393,y:H-Math.max(144,companyY)},thickness:.8,color:gold});
-  let y=Math.max(190,companyY+12);write(heading,left,y,21,bold);y+=33;
+  let y=Math.max(190,companyY+12);write(heading,left,y,21,bold,gold);y+=33;
   let customerY=y;
   if(clean(customer.name))customerY=block(customer.name,left,customerY,242,10.5,bold)+3;
   for(const value of present([customer.address,customer.postalCity||[customer.postalCode,customer.city].filter(Boolean).join(' '),customer.country,customer.vatNumber&&'Btw-nummer '+customer.vatNumber]))customerY=block(value,left,customerY,242,9.5)+2;
@@ -63,7 +64,7 @@ window.FMZDocuments=(()=>{
   const pairs=[['Factuurnummer',doc.invoiceNo],['Factuurdatum',date(doc.date)],['Vervaldatum',date(doc.dueDate)],['Klantnummer',customer.number],['Referentie',doc.reference],['Factuurperiode',doc.period],['Credit op',doc.creditOf]];
   for(const [label,value] of pairs.filter(([,value])=>clean(value))){write(label,325,infoY,8.5,bold);infoY=block(value,416,infoY,123,8.5)+1;}
   y=Math.max(customerY,infoY)+20;
-  function newPage(){d.fresh();write(heading,left,44,15,bold);right(doc.invoiceNo,rightEdge,48,9,bold);rule(78,left,rightEdge);y=96;}
+  function newPage(){d.fresh();write(heading,left,44,15,bold,gold);right(doc.invoiceNo,rightEdge,48,9,bold);rule(78,left,rightEdge);y=96;}
   function flow(value,size=9.5,font=regular,color=ink,gap=3){
    for(const row of d.wrap(value,width,size,font)){if(y+size+gap>limit)newPage();write(row,left,y,size,font,color);y+=size+gap;}
   }
@@ -111,12 +112,12 @@ window.FMZDocuments=(()=>{
   const paymentHeight=(instruction?d.wrap(instruction,width,9.5).length*13:0)+35;
   if(y+Math.max(totalHeight,ibanHeight)+paymentHeight>limit)newPage();
   const top=y;
-  if(ibanRows.length){rect(left,top,245,ibanHeight,PDFLib.rgb(.955,.954,.941));write('IBAN',left+10,top+10,10,bold);ibanRows.forEach((text,i)=>write(text,left+10,top+30+i*13,9));}
+  if(ibanRows.length){rect(left,top,245,ibanHeight,PDFLib.rgb(.933,.953,.961));write('IBAN',left+10,top+10,10,bold);ibanRows.forEach((text,i)=>write(text,left+10,top+30+i*13,9));}
   let ty=top;rule(ty,323,rightEdge);ty+=9;
   for(const [label,amount,strong] of totals){
    if(strong){rule(ty-5,323,rightEdge);ty+=3;}
-   write(label,328,ty,strong?10:8.5,strong?bold:regular);
-   fittedRight(euros(amount),rightEdge,ty,88,strong?11:9.5,strong?bold:regular);ty+=strong?23:18;
+   write(label,328,ty,strong?10:8.5,strong?bold:regular,strong?gold:ink);
+   fittedRight(euros(amount),rightEdge,ty,88,strong?11:9.5,strong?bold:regular,strong?gold:ink);ty+=strong?23:18;
   }
   y=Math.max(top+ibanHeight,ty)+20;
   if(instruction){flow(instruction);y+=7;}

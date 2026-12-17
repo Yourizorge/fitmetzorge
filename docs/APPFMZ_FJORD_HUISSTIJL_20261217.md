@@ -22,7 +22,8 @@ Alleen uiterlijk. Er zijn geen functies, rekenregels, facturatieregels, opslag o
 - **Factuurlogo** (op verzoek van Youri): nieuwe facturen gebruiken `assets/brand/invoice-fjord-20261217.png`.
   - Al vastgelegde PDF's in het archief blijven byte-identiek.
   - Een eerder opgeslagen standaard-logo-URL toont nu het nieuwe logo. Een eigen logo-URL blijft zoals die is.
-  - De gouden accenten in het factuursjabloon zelf zijn niet aangepast.
+  - Het factuursjabloon zelf is ook fjord (wit papier, op verzoek van Youri). Het woord FACTUUR, het streepje bij het adres, de korting en het totaal "Te betalen" zijn fjordblauw. Het IBAN-vak is lichte fjordnevel. Bedragen en berekeningen zijn niet aangepast.
+- **Ledenschermen**: Training, Voeding en Trackers hebben nu ook de fjordkop, net als Start en Agenda.
 - **Lettertypes**: zelf gehost in `fonts/`, onder de SIL Open Font License (de licentiebestanden staan erbij). De app haalt niets bij Google op.
 
 ## Controle

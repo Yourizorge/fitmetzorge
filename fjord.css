@@ -83,19 +83,19 @@ body.fmz-trainer-layout .content{padding:32px 36px!important}
 body.fmz-trainer-layout .fmz-dashboard-stats dd{font-family:var(--fjord-kop);font-size:2rem;color:var(--fmz-accent)}
 
 /* ---------- Paginakop: fjordvlak met schuine piste, zoals de websitekop (trainer en lid) ---------- */
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading){position:relative;isolation:isolate;overflow:hidden;background:var(--fmz-header)!important;color:var(--fmz-header-ink)!important;border:0!important;border-radius:18px 18px 0 0!important;padding:30px 32px 72px!important;margin:0 0 28px!important;box-shadow:none!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::before,body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::after{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;height:60px;transform:rotate(-2.5deg);transform-origin:center;pointer-events:none}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::before{bottom:-6px;background:var(--fjord-nevel)}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::after{bottom:-30px;background:var(--fmz-background)}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(h1,h2,h3){color:var(--fmz-header-ink)!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(p,small,.eyebrow,.muted,.hint,span){color:var(--fjord-nevel)!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(button,.secondary-btn,.ghost-btn,a.button){background:transparent!important;color:var(--fmz-header-ink)!important;border:1px solid rgba(247,248,246,.6)!important;border-radius:999px}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(button,.secondary-btn,.ghost-btn):hover{border-color:var(--fjord-sneeuw)!important;background:rgba(247,248,246,.1)!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(.primary-btn,button[type=submit]),body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) [data-own-member]{background:var(--fjord-sneeuw)!important;color:var(--fjord)!important;border-color:var(--fjord-sneeuw)!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(.primary-btn,button[type=submit]) :is(span,small,strong){color:var(--fjord)!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :focus-visible{outline-color:var(--fjord-nevel)!important}
-body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(input,select){color:var(--fjord-inkt)!important;background:var(--fjord-sneeuw)!important}
-@media(max-width:650px){body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading){padding:22px 18px 60px!important;border-radius:14px 14px 0 0!important;margin-bottom:20px!important}}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head){position:relative;isolation:isolate;overflow:hidden;background:var(--fmz-header)!important;color:var(--fmz-header-ink)!important;border:0!important;border-radius:18px 18px 0 0!important;padding:30px 32px 72px!important;margin:0 0 28px!important;box-shadow:none!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head)::before,body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head)::after{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;height:60px;transform:rotate(-2.5deg);transform-origin:center;pointer-events:none}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head)::before{bottom:-6px;background:var(--fjord-nevel)}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head)::after{bottom:-30px;background:var(--fmz-background)}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(h1,h2,h3){color:var(--fmz-header-ink)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(p,small,.eyebrow,.muted,.hint,span){color:var(--fjord-nevel)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(button,.secondary-btn,.ghost-btn,a.button){background:transparent!important;color:var(--fmz-header-ink)!important;border:1px solid rgba(247,248,246,.6)!important;border-radius:999px}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(button,.secondary-btn,.ghost-btn):hover{border-color:var(--fjord-sneeuw)!important;background:rgba(247,248,246,.1)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(.primary-btn,button[type=submit]),body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) [data-own-member]{background:var(--fjord-sneeuw)!important;color:var(--fjord)!important;border-color:var(--fjord-sneeuw)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(.primary-btn,button[type=submit]) :is(span,small,strong){color:var(--fjord)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :focus-visible{outline-color:var(--fjord-nevel)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head) :is(input,select){color:var(--fjord-inkt)!important;background:var(--fjord-sneeuw)!important}
+@media(max-width:650px){body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading,#trackers .tracker-overview-head){padding:22px 18px 60px!important;border-radius:14px 14px 0 0!important;margin-bottom:20px!important}}
 body.fmz-member-layout .member-home-logo{width:170px}
 body.fmz-member-layout #client-home>.view-head [data-own-member]{border-radius:999px;font-weight:600}
 
@@ -114,3 +114,6 @@ body.fmz-member-layout .nav-btn{border-radius:999px}
 
 /* Administratiemenu: leesbare hover in licht en donker */
 body.fmz-brand [data-accounting-root] .acc-menu button:hover{background:var(--fmz-surface-raised)!important;color:var(--fmz-text)!important}
+
+/* Leden: Training en Voeding krijgen dezelfde fjordkop als Start en Agenda */
+body.fmz-brand.client-mode :is(#training,#nutrition)>.view-head{display:flex!important}
