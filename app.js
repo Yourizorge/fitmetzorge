@@ -4,7 +4,7 @@ const REMEMBER_DETAILS_KEY = "fmz-remembered-account";
 const APP_AUTH_REDIRECT_URL = "https://appfmz.nl";
 const PASSWORD_RESET_REDIRECT_URL = APP_AUTH_REDIRECT_URL;
 const FMZ_LOGO_FILE = "fit-met-zorge-logo.png";
-const FMZ_INVOICE_LOGO_FILE = "assets/brand/invoice-official-20261102.png";
+const FMZ_INVOICE_LOGO_FILE = "assets/brand/invoice-fjord-20261217.png";
 const FMZ_INVOICE_LOGO_URL = `${APP_AUTH_REDIRECT_URL}/${FMZ_INVOICE_LOGO_FILE}`;
 const INITIAL_AUTH_LINK_TYPE = (() => {
   const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -1611,7 +1611,8 @@ function invoiceSettings() {
 
 function invoiceLogoSource(settings) {
   const raw = String(settings.logoUrl || "").trim();
-  if (!raw || raw.includes("assets/fit-met-zorge-logo-cropped.png")) return FMZ_INVOICE_LOGO_URL;
+  // Earlier official logos (stored as default URL in settings) show the current fjord logo; custom logos stay.
+  if (!raw || raw.includes("assets/fit-met-zorge-logo-cropped.png") || raw.includes("assets/brand/invoice-official-20261102.png")) return FMZ_INVOICE_LOGO_URL;
   try {
     return new URL(raw, window.location.href).href;
   } catch {

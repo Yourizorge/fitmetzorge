@@ -1,0 +1,116 @@
+/* Fjord huisstijl (16-12-2026): dezelfde kleuren, koppen en "piste" als www.fitmetzorge.com.
+   Alleen uiterlijk. Geen functies, data of opslag. Wordt als laatste stylesheet geladen.
+   Kleuren: fjord #30566A, diep fjord #23414F, fjordnevel #C9DAE1, sneeuw #F7F8F6. */
+
+/* Lettertypes zelf gehost (SIL Open Font License, zie fonts/*-OFL.txt); de app haalt niets bij Google op. */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/zilla-slab-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/zilla-slab-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/zilla-slab-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/zilla-slab-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+
+:root{
+  --fjord:#30566a;--fjord-diep:#23414f;--fjord-nevel:#c9dae1;--fjord-sneeuw:#f7f8f6;--fjord-inkt:#1c2e37;
+  --fjord-kop:'Zilla Slab',Rockwell,'Roboto Slab',Georgia,serif;
+  --fjord-tekst:Figtree,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fjord-helling:-7deg;
+  /* Oude variabelen (inlogscherm en oudere schermen) naar fjordtinten: donker thema */
+  --bg:#13232b;--surface:#1a2f39;--surface-2:#1f3843;--surface-3:#23414f;--text:#f7f8f6;--muted:#bccdd4;
+  --line:#2f5162;--gold:#c9dae1;--gold-2:#e1ecf0;--blue:#23414f;--blue-2:#30566a;--danger:#ffb0a7;--ok:#9bd7b0;
+  --gold-ink:#1c2e37;--radius:16px;--shadow:0 1px 2px rgba(14,26,32,.25)
+}
+body.light{
+  --bg:#f7f8f6;--surface:#ffffff;--surface-2:#eef3f5;--surface-3:#e4ecef;--text:#1c2e37;--muted:#4e626c;
+  --line:#d6e0e4;--gold:#30566a;--gold-2:#23414f;--blue:#30566a;--blue-2:#eef3f5;--danger:#a32620;--ok:#14643a;
+  --gold-ink:#ffffff;--shadow:0 1px 2px rgba(28,46,55,.08)
+}
+html{background:var(--bg)}
+body,body.light{background:var(--bg);font-family:var(--fjord-tekst);-webkit-font-smoothing:antialiased}
+body.fmz-brand{font-family:var(--fjord-tekst)}
+:is(h1,h2,h3){font-family:var(--fjord-kop);font-weight:700;letter-spacing:-.005em}
+body.fmz-brand :is(h1,h2,h3,.view-head h1,.view-head h2){font-family:var(--fjord-kop);font-weight:700;letter-spacing:-.005em}
+body.fmz-brand.light :is(h1,h2){color:var(--fmz-accent)}
+
+/* Knoppen: hoofdknop als pil, net als op de website */
+body.fmz-brand :is(.primary-btn,button[type=submit]),.login-card .primary-btn{border-radius:999px;font-weight:600;padding-inline:22px}
+body.fmz-brand :is(.primary-btn,button[type=submit]):hover{filter:none;background:var(--fmz-gold-edge)!important;border-color:var(--fmz-gold-edge)!important}
+body.fmz-brand.light :is(.primary-btn,button[type=submit]):hover{background:var(--fjord-diep)!important;border-color:var(--fjord-diep)!important}
+
+/* Kaarten: rustig, wit vlak, dunne lijn, geen schaduw */
+body.fmz-brand :is(.panel,.members-profile-page,.members-dialog,.acc-dialog){border-radius:16px}
+body.fmz-trainer-layout .fmz-dashboard-grid>.panel{padding:28px}
+
+/* ---------- Inlogscherm: fjordvlak met schuine piste, zoals de websitekop ---------- */
+.login-screen{position:relative;isolation:isolate;overflow:hidden;background:var(--fjord)!important}
+.login-screen::before,.login-screen::after{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;height:46vh;transform:rotate(var(--fjord-helling));transform-origin:right bottom;pointer-events:none}
+.login-screen::before{bottom:-8vh;background:var(--fjord-nevel)}
+.login-screen::after{bottom:-17vh;background:var(--bg)}
+.login-card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 18px 50px rgba(14,26,32,.22)!important;padding:28px!important}
+.login-card h1{font-family:var(--fjord-kop);color:var(--gold)}
+.login-logo{max-height:96px;margin:4px auto 6px}
+.login-logo-dark{display:none}
+body:not(.light) .login-logo-light{display:none}
+body:not(.light) .login-logo-dark{display:block}
+.login-card :is(input:not([type=checkbox]),select){border-color:var(--fjord-lijn,#6b7f88)!important}
+body:not(.light) .login-card :is(input:not([type=checkbox]),select){border-color:#8da1aa!important}
+.login-card .auth-tab{font-weight:600}
+.login-card .auth-tab.active{background:var(--gold)!important;color:var(--bg)!important}
+body.light .login-card .auth-tab.active{color:#fff!important}
+.login-card .primary-btn{background:var(--gold)!important;color:var(--bg)!important;border-color:var(--gold)!important}
+body.light .login-card .primary-btn{color:#fff!important}
+.login-card :is(.link-btn,a){color:var(--gold)!important}
+.login-card input[type=checkbox]{accent-color:var(--gold)}
+.login-card :focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+/* ---------- Traineromgeving: fjordblauwe zijbalk met wit logo ---------- */
+body.fmz-trainer-layout .sidebar{background:var(--fmz-header)!important;color:var(--fmz-header-ink)!important;border:0!important;position:sticky;isolation:isolate}
+body.fmz-trainer-layout :is(.sidebar-brand,.sidebar-brand .brand-logo-wrap){background:transparent!important;border:0!important;box-shadow:none!important}
+body.fmz-trainer-layout .sidebar-brand small{color:var(--fjord-nevel)!important}
+body.fmz-trainer-layout .sidebar-brand .brand-logo-wrap{aspect-ratio:auto;padding:10px 4px 4px}
+body.fmz-trainer-layout .fmz-main-nav .nav-btn{color:var(--fmz-header-ink)!important;background:transparent!important;border-color:transparent!important;border-radius:10px}
+body.fmz-trainer-layout .fmz-main-nav .nav-btn i{color:var(--fjord-nevel)!important}
+body.fmz-trainer-layout .fmz-main-nav .nav-btn:not(.active):hover{background:rgba(247,248,246,.1)!important}
+body.fmz-trainer-layout .fmz-main-nav .nav-btn.active{background:var(--fjord-nevel)!important;color:var(--fjord-inkt)!important;border-inline-start:0!important}
+body.fmz-trainer-layout .fmz-main-nav .nav-btn.active i{color:var(--fjord-diep)!important}
+body.fmz-trainer-layout .sidebar :focus-visible{outline-color:var(--fjord-nevel)!important}
+/* De piste: een schuine lichte band onderaan de zijbalk */
+body.fmz-trainer-layout .sidebar::after{content:"";position:absolute;z-index:-1;left:-30%;right:-30%;bottom:-70px;height:120px;background:var(--fjord-nevel);opacity:.18;transform:rotate(var(--fjord-helling));pointer-events:none}
+body.fmz-trainer-layout .topbar{background:var(--fmz-surface)!important;border-bottom:1px solid var(--fmz-border)!important}
+body.fmz-trainer-layout .content{padding:32px 36px!important}
+@media(max-width:1050px){body.fmz-trainer-layout .content{padding:18px!important}}
+@media(max-width:650px){body.fmz-trainer-layout .content{padding:12px!important}}
+body.fmz-trainer-layout .fmz-dashboard-stats dd{font-family:var(--fjord-kop);font-size:2rem;color:var(--fmz-accent)}
+
+/* ---------- Paginakop: fjordvlak met schuine piste, zoals de websitekop (trainer en lid) ---------- */
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading){position:relative;isolation:isolate;overflow:hidden;background:var(--fmz-header)!important;color:var(--fmz-header-ink)!important;border:0!important;border-radius:18px 18px 0 0!important;padding:30px 32px 72px!important;margin:0 0 28px!important;box-shadow:none!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::before,body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::after{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;height:60px;transform:rotate(-2.5deg);transform-origin:center;pointer-events:none}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::before{bottom:-6px;background:var(--fjord-nevel)}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading)::after{bottom:-30px;background:var(--fmz-background)}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(h1,h2,h3){color:var(--fmz-header-ink)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(p,small,.eyebrow,.muted,.hint,span){color:var(--fjord-nevel)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(button,.secondary-btn,.ghost-btn,a.button){background:transparent!important;color:var(--fmz-header-ink)!important;border:1px solid rgba(247,248,246,.6)!important;border-radius:999px}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(button,.secondary-btn,.ghost-btn):hover{border-color:var(--fjord-sneeuw)!important;background:rgba(247,248,246,.1)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(.primary-btn,button[type=submit]),body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) [data-own-member]{background:var(--fjord-sneeuw)!important;color:var(--fjord)!important;border-color:var(--fjord-sneeuw)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(.primary-btn,button[type=submit]) :is(span,small,strong){color:var(--fjord)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :focus-visible{outline-color:var(--fjord-nevel)!important}
+body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading) :is(input,select){color:var(--fjord-inkt)!important;background:var(--fjord-sneeuw)!important}
+@media(max-width:650px){body.fmz-brand :is(.view>.view-head,[data-fmz-dashboard]>.view-head,.ag-heading,.acc-heading){padding:22px 18px 60px!important;border-radius:14px 14px 0 0!important;margin-bottom:20px!important}}
+body.fmz-member-layout .member-home-logo{width:170px}
+body.fmz-member-layout #client-home>.view-head [data-own-member]{border-radius:999px;font-weight:600}
+
+/* Agenda: goudtinten uit agenda.css naar fjord */
+body.fmz-brand .is-today{box-shadow:inset 0 3px 0 var(--fmz-accent)!important;color:var(--fmz-accent)!important}
+body.fmz-brand .ag-slot:hover:not(:disabled){background:color-mix(in srgb,var(--fmz-accent) 12%,transparent)}
+body.fmz-brand :is(.ag-slot,.ag-event,.ag-month button):focus-visible{outline-color:var(--fmz-focus)!important}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Ledenmenu onderaan: actieve knop in de hoofdkleur, met goed leesbare tekst */
+body.fmz-member-layout .nav-btn.active,body.fmz-member-layout .nav-btn.active :is(span,i,strong){background:var(--fmz-primary)!important;color:var(--fmz-primary-ink)!important}
+body.fmz-member-layout .nav-btn.active :is(span,i,strong){background:transparent!important}
+body.fmz-member-layout .nav-btn:not(.active):hover,body.fmz-member-layout .nav-btn:not(.active):hover span{background:var(--fmz-surface-raised)!important;color:var(--fmz-text)!important}
+body.fmz-member-layout .nav-btn{border-radius:999px}
+
+/* Administratiemenu: leesbare hover in licht en donker */
+body.fmz-brand [data-accounting-root] .acc-menu button:hover{background:var(--fmz-surface-raised)!important;color:var(--fmz-text)!important}

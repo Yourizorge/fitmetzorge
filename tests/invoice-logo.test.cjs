@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),crypto=require('crypto'),{chromium}=require('playwright'),PDF=require('pdf-lib');
 test('exact transparent logo, historical PDF stays archived, regenerated download and share use current logo',{timeout:90000},async()=>{
- const asset=fs.readFileSync('assets/brand/invoice-official-20261102.png');assert.equal(crypto.createHash('sha256').update(asset).digest('hex'),'f60fd1fd2d34c02cfae5a7cb833e2cfc32c4c1284e200880cb0f68a0d05b315a');
+ const asset=fs.readFileSync('assets/brand/invoice-fjord-20261217.png');assert.equal(crypto.createHash('sha256').update(asset).digest('hex'),'43d3eb4614a48ae7e64b5a04838170fd7068171247524531e8c1ca29931148c9');
  const s=await require('./preview.cjs').start(0),b=await chromium.launch({channel:'msedge',headless:true}),p=await b.newPage({acceptDownloads:true,viewport:{width:1440,height:1000}});const folder='tests/artifacts/logo-package';fs.mkdirSync(folder,{recursive:true});
  try{
   const h=await require('./payments-fixture.cjs').provision(s.database);

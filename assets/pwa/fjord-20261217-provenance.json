@@ -1,0 +1,38 @@
+{
+  "source": "assets/brand/fjord-20261217-logo-wit.png",
+  "sourceSHA256": "7267de7fba59ec32e7fe17135b7a69e8ad89b9899adeddf5e276a9db363f812b",
+  "origin": "_huisstijl/fjord-2026-12-16/drukwerk-logo/FitMetZorge-logo-wit.png (hersteld logo, 17-12-2026); favicon van de website (zelfde datum).",
+  "method": "Wit logo (bijgesneden) gecentreerd op effen fjord #30566a. Maskable: zichtbaar logo binnen de centrale cirkel van 80%.",
+  "background": "#30566a",
+  "outputs": [
+    {
+      "file": "assets/pwa/fjord-20261217-icon-192.png",
+      "size": 192,
+      "scale": 0.88,
+      "sha256": "c8fd68587c37e7f9b6dc69655fc4e1fbeca5715c9a23f4c365c77733f21645b3"
+    },
+    {
+      "file": "assets/pwa/fjord-20261217-icon-512.png",
+      "size": 512,
+      "scale": 0.88,
+      "sha256": "db7a98a6b669a080c28b2488c513492530ee1d6014ebc1ef72f7507af55e8aec"
+    },
+    {
+      "file": "assets/pwa/fjord-20261217-maskable-512.png",
+      "size": 512,
+      "scale": 0.74,
+      "sha256": "c6ec8eb2cce17d79a4737a4fa3667e7fafa9243375dd893b3cb8d0831c74902f"
+    },
+    {
+      "file": "assets/pwa/fjord-20261217-apple-touch-icon.png",
+      "size": 180,
+      "scale": 0.88,
+      "sha256": "d5bb2aae9a1aaf6a22aaf896f361b543ba2fab65b250d93a267ac3b0331d47ce"
+    },
+    {
+      "file": "assets/brand/fjord-20261217-favicon-32.png",
+      "size": 32,
+      "sha256": "73322eefa0d908a3186a10e9aaca4441924eab86bbd194d9dc3fa3fab8422594"
+    }
+  ]
+}

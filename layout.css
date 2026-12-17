@@ -1,6 +1,6 @@
 /* APPFMZ presentation only. Keep app roles, forms and action handlers intact. */
 body.trainer-mode {
-  background: radial-gradient(circle at 20% -10%, #b88a153d, transparent 34%),
+  background: radial-gradient(circle at 20% -10%, #40738d3d, transparent 34%),
     radial-gradient(circle at 100% 0%, #1d4ed133, transparent 36%), var(--bg);
 }
 body.trainer-mode .app-shell { grid-template-columns: 224px minmax(0, 1fr); }
@@ -9,7 +9,7 @@ body.trainer-mode .view { max-width: none; min-width: 0; }
 body.trainer-mode .sidebar { border-radius: 22px; }
 body.trainer-mode .nav { min-height: 0; overflow-y: auto; }
 body.trainer-mode .nav-btn { min-height: 44px; white-space: normal; text-align: left; }
-body.trainer-mode .nav-btn.active { background: var(--gold-2); color: #17120a; }
+body.trainer-mode .nav-btn.active { background: var(--gold-2); color: var(--gold-ink); }
 body.trainer-mode .nav-btn.active i { color: inherit; }
 body.trainer-mode .panel,
 body.trainer-mode .kpi,
