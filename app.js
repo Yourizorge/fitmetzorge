@@ -1,4 +1,6 @@
 const STORE_KEY = "fmz-coach-app-v1";
+// Device preference only ("light" or "dark"); kept apart from STORE_KEY, which is cleared on start and logout.
+const THEME_KEY = "fmz-theme-choice";
 const REMEMBER_KEY = "fmz-remember-login";
 const REMEMBER_DETAILS_KEY = "fmz-remembered-account";
 const APP_AUTH_REDIRECT_URL = "https://appfmz.nl";
@@ -385,7 +387,7 @@ function seedState() {
       authEmail: "",
       authName: "",
       role: "trainer",
-      theme: "dark",
+      theme: "light",
       selectedClientId: "c1",
       calendarWeekStart: startOfWeekISO(),
       trackingWeekStart: startOfWeekISO(),
@@ -519,10 +521,10 @@ function defaultClientProfileData() {
 
 function normalizeState(raw) {
   const next = raw && typeof raw === "object" ? raw : seedState();
-  next.ui = { loggedIn: false, authEmail: "", authName: "", role: "trainer", theme: "dark", selectedClientId: "c1", calendarWeekStart: startOfWeekISO(), trackingWeekStart: startOfWeekISO(), trackerDayIndex: todayIndex(), trainingDay: "Maandag", openNutritionMeal: "breakfast", exerciseSearch: "", exerciseFilter: "Alles", financeTab: "overview", financeMonth: todayISO().slice(0, 7), financeClientId: "", ...(next.ui || {}) };
+  next.ui = { loggedIn: false, authEmail: "", authName: "", role: "trainer", theme: "light", selectedClientId: "c1", calendarWeekStart: startOfWeekISO(), trackingWeekStart: startOfWeekISO(), trackerDayIndex: todayIndex(), trainingDay: "Maandag", openNutritionMeal: "breakfast", exerciseSearch: "", exerciseFilter: "Alles", financeTab: "overview", financeMonth: todayISO().slice(0, 7), financeClientId: "", ...(next.ui || {}) };
   next.ui.calendarWeekStart = startOfWeekISO(next.ui.calendarWeekStart || todayISO());
   next.ui.trackingWeekStart = startOfWeekISO(next.ui.trackingWeekStart || todayISO());
-  next.ui.theme = next.ui.theme === "light" ? "light" : "dark";
+  next.ui.theme = storedThemeChoice();
   next.ui.trackerDayIndex = Math.max(0, Math.min(6, number(next.ui.trackerDayIndex, todayIndex())));
   if (!DAYS.includes(next.ui.trainingDay)) next.ui.trainingDay = "Maandag";
   if (!FINANCE_TABS.some(([id]) => id === next.ui.financeTab)) next.ui.financeTab = "overview";
@@ -1076,6 +1078,11 @@ function safeLocalGet(key) {
   } catch {
     return null;
   }
+}
+
+// Light is the default (fjord house style 17-12-2026); dark only after the user picked it on this device.
+function storedThemeChoice() {
+  try { return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch { return "light"; }
 }
 
 function safeLocalSet(key, value) {
@@ -1857,7 +1864,7 @@ function applyOnlineState(remoteState, profile) {
   state.ui.role = profile.role;
   state.ui.authEmail = profile.email;
   state.ui.authName = profile.name;
-  state.ui.theme = state.ui.theme === "light" ? "light" : "dark";
+  state.ui.theme = storedThemeChoice();
   if (profile.role === "trainer") {
     state.trainerAccount = { name: profile.name, email: profile.email, password: "" };
     currentView = "trainer-dashboard";
@@ -4213,12 +4220,14 @@ document.addEventListener("click", async (event) => {
   }
   if (target.id === "themeToggle") {
     state.ui.theme = state.ui.theme === "dark" ? "light" : "dark";
+    safeLocalSet(THEME_KEY, state.ui.theme);
     saveState();
     renderAll();
     return;
   }
   if (target.id === "settingsThemeToggle") {
     state.ui.theme = state.ui.theme === "dark" ? "light" : "dark";
+    safeLocalSet(THEME_KEY, state.ui.theme);
     saveState();
     renderAll();
     return;
@@ -4228,6 +4237,12 @@ document.addEventListener("click", async (event) => {
     saveState(); renderAll();
   }
   if (target.dataset.editGoals) {
+    // In the trainer layout the goal form only shows inside the member profile (Coaching tab).
+    if (document.body.classList.contains("fmz-trainer-layout") && window.FMZMembers?.openProfile) {
+      const id = target.dataset.editGoals;
+      window.FMZMembers.openProfile(id).then(() => { if (window.FMZMembers.profileOpen && state.ui.selectedClientId === id) window.FMZMembers.selectProfileTab("coaching"); });
+      return;
+    }
     state.ui.selectedClientId = target.dataset.editGoals;
     showView("clients");
     setTimeout(() => $("#goalForm")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);

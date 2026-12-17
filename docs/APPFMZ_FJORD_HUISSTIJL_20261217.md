@@ -26,6 +26,15 @@ Alleen uiterlijk. Er zijn geen functies, rekenregels, facturatieregels, opslag o
 - **Ledenschermen**: Training, Voeding en Trackers hebben nu ook de fjordkop, net als Start en Agenda.
 - **Lettertypes**: zelf gehost in `fonts/`, onder de SIL Open Font License (de licentiebestanden staan erbij). De app haalt niets bij Google op.
 
+## Thema en foutcorrecties
+- **Licht thema standaard.** Wie zelf donker kiest, houdt dat op dit apparaat, ook na herladen of opnieuw inloggen. De keuze staat los van de rest van de lokale opslag (`fmz-theme-choice`), die bij start en uitloggen wordt gewist. Daardoor sprong de app eerder bij elke herstart terug naar donker. Test: `tests/theme-default.test.cjs`.
+- **Knop "Doelen bewerken"** op de ledenlijst deed niets zichtbaars, omdat het doelenformulier in de trainerweergave alleen in het ledenprofiel staat. De knop opent nu het profiel op het tabblad Coaching. Test: `tests/edit-goals-button.test.cjs`.
+- **Versienummers** van alle gewijzigde CSS- en JS-bestanden zijn opgehoogd, zodat telefoons de nieuwe opmaak laden.
+- **Onderzocht, geen app-fout:**
+  - een paar oudere tests gaan uit van een eerdere schermindeling of van een datum in oktober 2026;
+  - tests die WebKit of een native PostgreSQL nodig hebben, kunnen op deze pc niet draaien.
+  - Deze tests falen ook op de vorige live-versie (e61e784).
+
 ## Controle
 - **Contrast**: alle zichtbare tekst gemeten op 12 schermen, als trainer en als lid, in licht en donker, op 390 en 1440 px breed. Resultaat: 0 te lage waarden.
 - **Tests**: de volledige suite gedraaid op de oude en op de nieuwe versie.
