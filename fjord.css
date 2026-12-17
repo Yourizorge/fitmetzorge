@@ -117,3 +117,6 @@ body.fmz-brand [data-accounting-root] .acc-menu button:hover{background:var(--fm
 
 /* Leden: Training en Voeding krijgen dezelfde fjordkop als Start en Agenda */
 body.fmz-brand.client-mode :is(#training,#nutrition)>.view-head{display:flex!important}
+
+/* Liggende telefoon: een plakkende bovenbalk (±190px) bedekt de helft van het scherm en vangt tikken af; laat hem meescrollen, zoals al op smalle schermen */
+@media (max-height:500px){body.fmz-trainer-layout .topbar{position:relative!important;top:auto!important}}

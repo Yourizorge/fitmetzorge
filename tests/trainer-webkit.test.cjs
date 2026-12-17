@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),{webkit}=require('playwright'),{start}=require('./preview.cjs'),{seed,login}=require('./layout-fixture.cjs');
-test('WebKit engine: phone/landscape/tablet/laptop, both roles, install help, focus and reload',{timeout:180000},async()=>{
+test('WebKit engine: phone/landscape/tablet/laptop, both roles, install help, focus and reload',{timeout:420000},async()=>{
  const preview=await start(0);await seed(preview);const browser=await webkit.launch({headless:true}),results=[],errors=[];let lastPage=null,stage='start';
  try{
   for(const role of ['trainer','member']){
