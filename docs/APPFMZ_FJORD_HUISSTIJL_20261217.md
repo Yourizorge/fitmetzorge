@@ -29,6 +29,15 @@ Alleen uiterlijk. Er zijn geen functies, rekenregels, facturatieregels, opslag o
 ## Thema en foutcorrecties
 - **Licht thema standaard.** Wie zelf donker kiest, houdt dat op dit apparaat, ook na herladen of opnieuw inloggen. De keuze staat los van de rest van de lokale opslag (`fmz-theme-choice`), die bij start en uitloggen wordt gewist. Daardoor sprong de app eerder bij elke herstart terug naar donker. Test: `tests/theme-default.test.cjs`.
 - **Knop "Doelen bewerken"** op de ledenlijst deed niets zichtbaars, omdat het doelenformulier in de trainerweergave alleen in het ledenprofiel staat. De knop opent nu het profiel op het tabblad Coaching. Test: `tests/edit-goals-button.test.cjs`.
+- **Verversen sloot het ledenprofiel.** Na het herladen van de gegevens schakelde de app kort naar het dashboard, en het open profiel zag dat als weggaan. Een open profiel blijft nu open. Test: uitgebreid in `tests/edit-goals-button.test.cjs`.
+- **Oude tests bijgewerkt** naar de huidige schermindeling. Ze slagen nu in Edge:
+  - het doelenformulier staat in het profiel, op het tabblad Coaching;
+  - het schema verschijnt na het kiezen van een lid;
+  - de menuknop heet `.fmz-menu-toggle`;
+  - "Coaching openen" staat op het tabblad Gegevens;
+  - de agendatest bladert de maandkaart terug naar oktober 2026.
+  - Bijgewerkte tests: production-ui-browser, owner-hotfix-ui, improvements, browser, agenda-ui en trainer-pwa.
+  - Nog niet te draaien op deze pc: de WebKit-onderdelen (Playwright-WebKit is niet geïnstalleerd) en de twee tests die een native PostgreSQL nodig hebben.
 - **Versienummers** van alle gewijzigde CSS- en JS-bestanden zijn opgehoogd, zodat telefoons de nieuwe opmaak laden.
 - **Onderzocht, geen app-fout:**
   - een paar oudere tests gaan uit van een eerdere schermindeling of van een datum in oktober 2026;

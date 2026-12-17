@@ -6,14 +6,17 @@ test('owner hotfix: actual goal controls bind to the selected client and survive
  try{
   if(!live)await p.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());await p.goto(url);
   await p.locator('#loginForm select[name=role]').selectOption('trainer');await p.locator('#loginForm input[name=email]').fill(account.email);await p.locator('#loginForm input[name=password]').fill(account.password);await p.locator('#loginForm button[type=submit]').click();await p.waitForFunction(()=>onlineReady&&FMZAccounting.ready);
-  await p.evaluate(()=>{state.ui.selectedClientId='a';showView('clients')});await p.locator('[data-edit-goals="a"]').click();
-  const f=p.locator('#goalForm');await require('./billing-fixture.cjs').monthly(preview,p,'pt-progressie','a');await p.evaluate(()=>{renderAll();showView('clients')});assert.equal(await f.locator('[name=package]').isDisabled(),true);await f.locator('[name=goal]').fill('Synthetic first goal');
+  await p.evaluate(()=>{state.ui.selectedClientId='a';showView('clients')});await p.locator('[data-edit-goals="a"]').click();await p.locator('#goalForm [name=goal]').waitFor({state:'visible'});
+  const f=p.locator('#goalForm');
+  // Trainer layout: the goal form lives in the member profile, tab Coaching.
+  const coach=async id=>{await p.evaluate(id=>FMZMembers.openProfile(id).then(()=>FMZMembers.selectProfileTab('coaching')),id);await f.locator('[name=goal]').waitFor({state:'visible'});};
+  await require('./billing-fixture.cjs').monthly(preview,p,'pt-progressie','a');await coach('a');assert.equal(await f.locator('[name=package]').isDisabled(),true);await f.locator('[name=goal]').fill('Synthetic first goal');
   await p.waitForTimeout(1000);let stored=await read();assert.equal(await p.evaluate(()=>FMZBilling.get('a').package_id),'pt-progressie','versioned agreement is the billing source');
   assert.equal(stored.clients.find(c=>c.id==='a').goal,'Synthetic first goal');assert.equal(await f.locator('[type=submit]').isVisible(),true);
-  await p.locator('#clientSelect').selectOption('b');await require('./billing-fixture.cjs').monthly(preview,p,'pt-transformatie','b');await p.evaluate(()=>{renderAll();showView('clients')});await f.locator('[name=goal]').fill('Synthetic second goal');await f.locator('[type=submit]').click();
+  await require('./billing-fixture.cjs').monthly(preview,p,'pt-transformatie','b');await coach('b');await f.locator('[name=goal]').fill('Synthetic second goal');await f.locator('[type=submit]').click();
   await p.waitForFunction(()=>!hasPendingChanges());stored=await read();assert.equal(stored.clients.find(c=>c.id==='b').profile.package,'pt-transformatie');assert.equal(stored.clients.find(c=>c.id==='a').goal,'Synthetic first goal');
   await p.reload();await p.waitForFunction(()=>onlineReady);assert.equal(await p.evaluate(()=>state.clients.find(c=>c.id==='b').goal),'Synthetic second goal');
-  await p.evaluate(()=>{state.ui.selectedClientId='b';showView('clients')});let fail=true,count=0;
+  await coach('b');let fail=true,count=0;
   await p.route(saveRoute,r=>{if(live||r.request().postDataJSON().name==='fmz_save_changes_once'){count++;if(fail)return r.abort();}return r.continue();});
   await f.locator('[name=goal]').fill('Synthetic retained after offline');await p.waitForFunction(()=>document.querySelector('[data-goal-status]').textContent==='Opslaan mislukt — opnieuw proberen');await p.waitForTimeout(900);assert.equal(count,1);
   p.once('dialog',d=>d.dismiss());await p.evaluate(()=>showView('training'));assert.equal(await p.evaluate(()=>currentView),'clients');assert.equal(await f.locator('[name=goal]').inputValue(),'Synthetic retained after offline');

@@ -8,9 +8,13 @@ async function localPage(browser,preview,options={}){
  const page=await context.newPage();return page;
 }
 async function navigate(page,id){
+  // Trainer layout reaches the training log from the member profile, not from the menu.
+  if(!await page.locator(`#nav [data-view="${id}"]`).count()){await page.evaluate(id=>showView(id),id);await page.locator(`#${id}.active`).waitFor();return;}
  const button=page.locator(`#nav [data-view="${id}"]`);
- if(!await button.isVisible())await page.locator('[data-nav-menu-toggle]').click();
+ if(!await button.isVisible())await page.locator(':is([data-nav-menu-toggle],.fmz-menu-toggle)').click();
  await button.click();await page.locator(`#${id}.active`).waitFor();
+  // Trainer schema builder shows the plan once a member is chosen.
+  if(id==='training')await page.evaluate(()=>{if(document.body.classList.contains('fmz-trainer-layout'))FMZProductionUI.selectBuilderMember(state.ui.selectedClientId||'a');});
 }
 async function mediaBounds(page){
  return page.locator('.view.active :is(.exercise-photo,.exercise-library-photo,.training-log-photo)').evaluateAll(elements=>elements.filter(e=>e.checkVisibility()).map(e=>{
@@ -101,7 +105,7 @@ test('PWA manifest, original padded icons, native prompt lifecycle, iPhone help,
    await app.goto(preview.url);await login(app,role);assert.equal(await app.locator('[data-install-app]:visible').count(),0);assert.equal(await app.evaluate(()=>currentView),role==='trainer'?'trainer-dashboard':'client-home');
    await navigate(app,'training');const input=app.locator('[data-training-log="0:actualWeight"]');await input.fill('33.5');await app.waitForFunction(()=>!hasPendingChanges());await app.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(await input.inputValue(),'33.5');
    await app.reload();await app.waitForFunction(()=>onlineReady);assert.equal(await app.evaluate(()=>client().trainingPlan[0].logsByWeek['2026-10-12'].actualWeight),'33.5');await app.locator('#logoutButton').click();assert.equal(await app.evaluate(()=>state.clients.length),0);await login(app,role);await navigate(app,'training');
-   if(role==='trainer'){await app.locator('[data-nav-menu-toggle]').click();await app.keyboard.press('Escape');assert.equal(await app.locator('[data-nav-menu-toggle]').getAttribute('aria-expanded'),'false');assert(await app.locator('[data-nav-menu-toggle]').evaluate(e=>document.activeElement===e));}
+   if(role==='trainer'){await app.locator(':is([data-nav-menu-toggle],.fmz-menu-toggle)').click();await app.keyboard.press('Escape');assert.equal(await app.locator(':is([data-nav-menu-toggle],.fmz-menu-toggle)').getAttribute('aria-expanded'),'false');assert(await app.locator(':is([data-nav-menu-toggle],.fmz-menu-toggle)').evaluate(e=>document.activeElement===e));}
    await app.context().close();
   }
   fs.writeFileSync(`${out}/pwa-tests.json`,JSON.stringify({manifest:manifest.data,manifestErrors:proof.manifest.errors,installabilityErrors:proof.installability.installabilityErrors,maskable:mask,scope:'Edge technical checks; native prompt simulated; iPhone/standalone browser emulation; no physical installation',pass:true},null,2));

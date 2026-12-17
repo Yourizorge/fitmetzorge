@@ -34,7 +34,7 @@ test('browser + isolated PostgreSQL: persistence, trainer refresh, session priva
   await page.evaluate(async()=>{client().stepsByWeek['2026-09-07'][1].value='14000';await saveStateToCloud()});
   await trainer.locator('#refreshWorkspace').click();
   await trainer.waitForFunction(()=>state.clients.find(c=>c.id==='a').stepsByWeek['2026-09-07'][1].value==='14000');
-  await trainer.evaluate(()=>{state.ui.selectedClientId='a';state.ui.trainingDay='Dinsdag';renderAll();showView('training')});
+  await trainer.evaluate(()=>{state.ui.selectedClientId='a';state.ui.trainingDay='Dinsdag';renderAll();showView('training');FMZProductionUI.selectBuilderMember('a');});
   const width=await trainer.locator('.training-exercise-card .exercise-photo').first().evaluate(e=>e.getBoundingClientRect().width);assert(width>=96&&width<=120);
   fs.mkdirSync('tests/artifacts',{recursive:true});await trainer.screenshot({path:'tests/artifacts/trainer-desktop.png',fullPage:true});
   await trainer.setViewportSize({width:390,height:844});await trainer.locator('.training-exercise-card').first().scrollIntoViewIfNeeded();await trainer.screenshot({path:'tests/artifacts/trainer-mobile.png'});

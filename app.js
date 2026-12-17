@@ -1807,6 +1807,9 @@ function lockOnlineSession() {
   renderAll();
 }
 
+// True while "Verversen" reloads the workspace; an open member profile then stays open.
+let refreshingWorkspace = false;
+
 async function refreshOnlineWorkspace() {
   if (!onlineProfile) return;
   if (hasPendingChanges()) {
@@ -1814,8 +1817,11 @@ async function refreshOnlineWorkspace() {
     return;
   }
   const ui=FMZSync.clone(state.ui), view=currentView;
-  try { await loadOnlineWorkspace(onlineProfile); state.ui={...state.ui,...ui}; currentView=view; renderAll(); showView(view); await window.FMZProductionIntegrations?.sync(true); }
+  // Re-showing the view would count as leaving an open member profile and close it; keep the trainer where they were.
+  refreshingWorkspace = true;
+  try { await loadOnlineWorkspace(onlineProfile); state.ui={...state.ui,...ui}; currentView=view; renderAll(); if (!window.FMZMembers?.profileOpen) showView(view); await window.FMZProductionIntegrations?.sync(true); }
   catch { syncStatus("Verversen mislukt; bestaande gegevens blijven zichtbaar.","error"); }
+  finally { refreshingWorkspace = false; }
 }
 
 function exportPendingInput() {
@@ -1882,7 +1888,7 @@ function applyOnlineState(remoteState, profile) {
   onlineErrorMessage = "";
   renderNav();
   renderAll();
-  showView(currentView);
+  if (!(refreshingWorkspace && window.FMZMembers?.profileOpen)) showView(currentView);
   hydratingFromCloud = false;
   cloudBaseline = FMZSync.clone(state);
 }
